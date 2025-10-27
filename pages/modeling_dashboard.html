@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modeling Dashboard - EcoModel Platform</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fecomodelp7026back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                            <path d="M12 18h8v2h-8z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-primary">EcoModel Platform</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Dashboard</a>
+                        <a href="modeling_dashboard.html" class="bg-primary-50 text-primary px-3 py-2 rounded-md text-sm font-medium">Modeling</a>
+                        <a href="results_visualization_center.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Results</a>
+                        <a href="methodology_library.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Library</a>
+                        <a href="climate_scenarios_explorer.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Climate</a>
+                        <a href="species_database_manager.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Species DB</a>
+                    </div>
+                </div>
+
+                <!-- User Profile -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-12"/>
+                        </svg>
+                    </button>
+                    <div class="h-8 w-8 bg-primary rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-medium">DR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="bg-gradient-to-br from-primary-50 via-white to-secondary-50 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Modeling Dashboard</h1>
+                    <p class="text-lg text-gray-600">Central command center for all your species distribution modeling projects</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex flex-col sm:flex-row gap-3">
+                    <button class="btn-outline">
+                        <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Import Project
+                    </button>
+                    <button class="btn-primary">
+                        <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                        </svg>
+                        New Model
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Dashboard Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="card">
+                <div class="flex items-center">
+                    <div class="p-3 bg-primary-100 rounded-lg">
+                        <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Active Models</p>
+                        <p class="text-2xl font-bold text-gray-900">12</p>
+                        <p class="text-xs text-gray-500">3 processing now</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="flex items-center">
+                    <div class="p-3 bg-secondary-100 rounded-lg">
+                        <svg class="h-6 w-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Completed</p>
+                        <p class="text-2xl font-bold text-gray-900">47</p>
+                        <p class="text-xs text-gray-500">This month: 8</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="flex items-center">
+                    <div class="p-3 bg-accent-100 rounded-lg">
+                        <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Failed</p>
+                        <p class="text-2xl font-bold text-gray-900">2</p>
+                        <p class="text-xs text-gray-500">Needs attention</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="flex items-center">
+                    <div class="p-3 bg-warning text-white rounded-lg">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Compute Hours</p>
+                        <p class="text-2xl font-bold text-gray-900">284</p>
+                        <p class="text-xs text-gray-500">This month</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters and Controls -->
+        <div class="card mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div class="flex flex-col sm:flex-row gap-4 flex-1">
+                    <div class="relative">
+                        <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input type="text" placeholder="Search models..." class="input-field pl-10 w-full sm:w-80">
+                    </div>
+                    
+                    <select class="input-field">
+                        <option>All Status</option>
+                        <option>Processing</option>
+                        <option>Completed</option>
+                        <option>Failed</option>
+                        <option>Queued</option>
+                    </select>
+                    
+                    <select class="input-field">
+                        <option>All Species</option>
+                        <option>Mammals</option>
+                        <option>Birds</option>
+                        <option>Plants</option>
+                        <option>Marine</option>
+                    </select>
+                    
+                    <select class="input-field">
+                        <option>All Regions</option>
+                        <option>Europe</option>
+                        <option>North America</option>
+                        <option>Asia</option>
+                        <option>Global</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors" title="Filter">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                        </svg>
+                    </button>
+                    <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors" title="Reset Filters">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+                    <div class="border-l border-gray-200 pl-3">
+                        <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors" title="Grid View">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                            </svg>
+                        </button>
+                        <button class="p-2 text-primary bg-primary-50 rounded transition-colors" title="List View">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Timeline View Toggle -->
+        <div class="mb-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <h2 class="text-xl font-bold text-gray-900">Your Models</h2>
+                    <span class="text-sm text-gray-500">61 total projects</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-600">View:</span>
+                    <button class="px-3 py-1 text-sm bg-primary text-white rounded-md">List</button>
+                    <button class="px-3 py-1 text-sm text-gray-600 hover:text-primary">Timeline</button>
+                    <button class="px-3 py-1 text-sm text-gray-600 hover:text-primary">Calendar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Models List -->
+        <div class="space-y-4">
+            <!-- Processing Model -->
+            <div class="card hover:shadow-lg transition-shadow cursor-pointer">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start space-x-4 flex-1">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-100 to-secondary-100 rounded-lg flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1647079474614-62e0b583b065" 
+                                 alt="Arctic fox in snowy habitat for climate change modeling" 
+                                 class="w-12 h-12 rounded object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        </div>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900 truncate">Arctic Fox Distribution - Climate Change Impact</h3>
+                                <div class="flex items-center space-x-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning text-white">
+                                        Processing
+                                    </span>
+                                    <button class="p-1 text-gray-400 hover:text-gray-600">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
+                                <div>
+                                    <span class="font-medium">Species:</span> Vulpes lagopus
+                                </div>
+                                <div>
+                                    <span class="font-medium">Region:</span> Arctic Circle
+                                </div>
+                                <div>
+                                    <span class="font-medium">Scenario:</span> RCP8.5
+                                </div>
+                                <div>
+                                    <span class="font-medium">Started:</span> 2 hours ago
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex-1 mr-4">
+                                    <div class="flex items-center justify-between text-sm mb-1">
+                                        <span class="text-gray-600">Progress: 87% complete</span>
+                                        <span class="text-gray-500">~15 min remaining</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 87%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="flex -space-x-2">
+                                        <div class="w-6 h-6 bg-primary rounded-full border-2 border-white flex items-center justify-center">
+                                            <span class="text-white text-xs">DR</span>
+                                        </div>
+                                        <div class="w-6 h-6 bg-secondary rounded-full border-2 border-white flex items-center justify-center">
+                                            <span class="text-white text-xs">SC</span>
+                                        </div>
+                                    </div>
+                                    <button class="text-primary hover:text-primary-700 text-sm font-medium">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Model -->
+            <div class="card hover:shadow-lg transition-shadow cursor-pointer">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start space-x-4 flex-1">
+                        <div class="w-16 h-16 bg-gradient-to-br from-secondary-100 to-primary-100 rounded-lg flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1602523903148-44aaa5cfe2ff" 
+                                 alt="European beech forest canopy for habitat suitability modeling" 
+                                 class="w-12 h-12 rounded object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        </div>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900 truncate">European Beech Future Habitat Suitability</h3>
+                                <div class="flex items-center space-x-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success text-white">
+                                        Complete
+                                    </span>
+                                    <button class="p-1 text-gray-400 hover:text-gray-600">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
+                                <div>
+                                    <span class="font-medium">Species:</span> Fagus sylvatica
+                                </div>
+                                <div>
+                                    <span class="font-medium">Region:</span> Central Europe
+                                </div>
+                                <div>
+                                    <span class="font-medium">Scenario:</span> SSP2-4.5
+                                </div>
+                                <div>
+                                    <span class="font-medium">Completed:</span> Yesterday
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-6 text-sm">
+                                    <div>
+                                        <span class="font-medium text-gray-700">AUC:</span>
+                                        <span class="text-success font-semibold">0.89</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-medium text-gray-700">TSS:</span>
+                                        <span class="text-success font-semibold">0.76</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-medium text-gray-700">Runtime:</span>
+                                        <span class="text-gray-600">2h 34m</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="flex -space-x-2">
+                                        <div class="w-6 h-6 bg-primary rounded-full border-2 border-white flex items-center justify-center">
+                                            <span class="text-white text-xs">DR</span>
+                                        </div>
+                                    </div>
+                                    <a href="results_visualization_center.html" class="text-primary hover:text-primary-700 text-sm font-medium">View Results</a>
+                                    <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">Download</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Failed Model -->
+            <div class="card hover:shadow-lg transition-shadow cursor-pointer border-l-4 border-accent">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start space-x-4 flex-1">
+                        <div class="w-16 h-16 bg-gradient-to-br from-accent-100 to-warning rounded-lg flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1714880776121-0787fc3fef25" 
+                                 alt="Marine ecosystem for species distribution modeling failure analysis" 
+                                 class="w-12 h-12 rounded object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        </div>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900 truncate">North Atlantic Cod Population Dynamics</h3>
+                                <div class="flex items-center space-x-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent text-white">
+                                        Failed
+                                    </span>
+                                    <button class="p-1 text-gray-400 hover:text-gray-600">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
+                                <div>
+                                    <span class="font-medium">Species:</span> Gadus morhua
+                                </div>
+                                <div>
+                                    <span class="font-medium">Region:</span> North Atlantic
+                                </div>
+                                <div>
+                                    <span class="font-medium">Scenario:</span> RCP4.5
+                                </div>
+                                <div>
+                                    <span class="font-medium">Failed:</span> 3 hours ago
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <svg class="h-4 w-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                                    </svg>
+                                    <span class="text-accent font-medium">Error:</span>
+                                    <span class="text-gray-600">Insufficient occurrence data (min: 20, found: 12)</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <button class="text-primary hover:text-primary-700 text-sm font-medium">View Log</button>
+                                    <button class="text-secondary hover:text-secondary-700 text-sm font-medium">Retry</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Queued Model -->
+            <div class="card hover:shadow-lg transition-shadow cursor-pointer">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start space-x-4 flex-1">
+                        <div class="w-16 h-16 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1633766237555-aa187b18cc90" 
+                                 alt="Boreal forest birds habitat for species distribution modeling queue" 
+                                 class="w-12 h-12 rounded object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        </div>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900 truncate">Boreal Forest Birds Multi-Species Analysis</h3>
+                                <div class="flex items-center space-x-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-500 text-white">
+                                        Queued
+                                    </span>
+                                    <button class="p-1 text-gray-400 hover:text-gray-600">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
+                                <div>
+                                    <span class="font-medium">Species:</span> 15 bird species
+                                </div>
+                                <div>
+                                    <span class="font-medium">Region:</span> Scandinavia
+                                </div>
+                                <div>
+                                    <span class="font-medium">Scenario:</span> SSP1-2.6
+                                </div>
+                                <div>
+                                    <span class="font-medium">Queued:</span> 30 min ago
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4 text-sm">
+                                    <div>
+                                        <span class="font-medium text-gray-700">Position:</span>
+                                        <span class="text-gray-600">3rd in queue</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-medium text-gray-700">Est. Start:</span>
+                                        <span class="text-gray-600">~45 min</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="flex -space-x-2">
+                                        <div class="w-6 h-6 bg-primary rounded-full border-2 border-white flex items-center justify-center">
+                                            <span class="text-white text-xs">DR</span>
+                                        </div>
+                                        <div class="w-6 h-6 bg-secondary rounded-full border-2 border-white flex items-center justify-center">
+                                            <span class="text-white text-xs">MJ</span>
+                                        </div>
+                                        <div class="w-6 h-6 bg-accent rounded-full border-2 border-white flex items-center justify-center">
+                                            <span class="text-white text-xs">LK</span>
+                                        </div>
+                                    </div>
+                                    <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">Cancel</button>
+                                    <button class="text-primary hover:text-primary-700 text-sm font-medium">Edit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Version Control Example -->
+            <div class="card hover:shadow-lg transition-shadow cursor-pointer">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start space-x-4 flex-1">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-100 to-accent-100 rounded-lg flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1569764998155-92dc67ad6ce9" 
+                                 alt="Mountain pine beetle forest impact for version control modeling" 
+                                 class="w-12 h-12 rounded object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        </div>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <h3 class="text-lg font-semibold text-gray-900 truncate">Mountain Pine Beetle Impact Assessment</h3>
+                                    <div class="flex items-center space-x-1">
+                                        <svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                        </svg>
+                                        <span class="text-xs text-primary font-medium">v2.1</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success text-white">
+                                        Complete
+                                    </span>
+                                    <button class="p-1 text-gray-400 hover:text-gray-600">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
+                                <div>
+                                    <span class="font-medium">Species:</span> Dendroctonus ponderosae
+                                </div>
+                                <div>
+                                    <span class="font-medium">Region:</span> Western Canada
+                                </div>
+                                <div>
+                                    <span class="font-medium">Scenario:</span> RCP6.0
+                                </div>
+                                <div>
+                                    <span class="font-medium">Updated:</span> 2 days ago
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4 text-sm">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="flex space-x-1">
+                                            <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                                            <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                            <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                                        </div>
+                                        <span class="text-gray-600">3 versions</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-medium text-gray-700">Changes:</span>
+                                        <span class="text-gray-600">Updated climate layers</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <button class="text-gray-600 hover:text-gray-800 text-sm font-medium">Compare</button>
+                                    <button class="text-primary hover:text-primary-700 text-sm font-medium">View History</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load More -->
+        <div class="text-center mt-8">
+            <button class="btn-outline">
+                Load More Models
+                <svg class="h-4 w-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                            <path d="M12 18h8v2h-8z" fill="white"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-bold">EcoModel Platform</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Democratizing species distribution modeling for conservation science worldwide.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Platform</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="modeling_dashboard.html" class="hover:text-white transition-colors">Modeling Dashboard</a></li>
+                        <li><a href="results_visualization_center.html" class="hover:text-white transition-colors">Results Center</a></li>
+                        <li><a href="methodology_library.html" class="hover:text-white transition-colors">Methodology Library</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">API Reference</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Tutorials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Community Forum</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>© 2025 EcoModel Platform. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

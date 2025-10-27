@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results Visualization Center - EcoModel Platform</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fecomodelp7026back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                            <path d="M12 18h8v2h-8z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-primary">EcoModel Platform</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Dashboard</a>
+                        <a href="modeling_dashboard.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Modeling</a>
+                        <a href="results_visualization_center.html" class="bg-primary-50 text-primary px-3 py-2 rounded-md text-sm font-medium">Results</a>
+                        <a href="methodology_library.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Library</a>
+                        <a href="climate_scenarios_explorer.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Climate</a>
+                        <a href="species_database_manager.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Species DB</a>
+                    </div>
+                </div>
+
+                <!-- User Profile -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-12"/>
+                        </svg>
+                    </button>
+                    <div class="h-8 w-8 bg-primary rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-medium">DR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-gradient-to-br from-primary-50 via-white to-secondary-50 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Results Visualization Center</h1>
+                    <p class="text-lg text-gray-600">Interactive mapping and statistical analysis with advanced visualization tools</p>
+                </div>
+                <div class="flex space-x-3">
+                    <button class="btn-outline">
+                        <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        Export Results
+                    </button>
+                    <button class="btn-primary">
+                        <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                        </svg>
+                        New Visualization
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Project Selection & Controls -->
+        <div class="mb-8">
+            <div class="card">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <div class="flex-1">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Select Model Results</label>
+                        <select class="input-field max-w-md">
+                            <option>Arctic Fox Distribution - Climate Change Impact</option>
+                            <option>European Beech Future Habitat Suitability</option>
+                            <option>Boreal Forest Birds - Ensemble Model</option>
+                            <option>Alpine Species Vulnerability Assessment</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-gray-600">Time Period:</span>
+                            <select class="input-field w-32">
+                                <option>2020-2050</option>
+                                <option>2050-2080</option>
+                                <option>2080-2100</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-gray-600">Scenario:</span>
+                            <select class="input-field w-32">
+                                <option>SSP2-4.5</option>
+                                <option>SSP1-2.6</option>
+                                <option>SSP5-8.5</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Visualization Layout -->
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-8">
+            <!-- Interactive Map Section -->
+            <div class="xl:col-span-3">
+                <div class="card p-0 overflow-hidden">
+                    <!-- Map Controls -->
+                    <div class="p-4 border-b border-gray-200 bg-gray-50">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Species Distribution Map</h3>
+                                <div class="flex items-center space-x-2">
+                                    <button class="p-2 text-gray-600 hover:text-primary transition-colors" title="Play Animation">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h1m4 0h1m-6-8h1m4 0h1M9 6h6"/>
+                                        </svg>
+                                    </button>
+                                    <button class="p-2 text-gray-600 hover:text-primary transition-colors" title="Pause Animation">
+                                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6"/>
+                                        </svg>
+                                    </button>
+                                    <div class="w-32">
+                                        <input type="range" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="0" max="100" value="45">
+                                    </div>
+                                    <span class="text-sm text-gray-600">2035</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="p-2 text-gray-600 hover:text-primary transition-colors" title="Layer Settings">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                                    </svg>
+                                </button>
+                                <button class="p-2 text-gray-600 hover:text-primary transition-colors" title="Fullscreen">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Container -->
+                    <div class="relative h-96 lg:h-[600px] bg-gradient-to-br from-blue-100 to-green-100">
+                        <img src="https://images.unsplash.com/photo-1586036308218-5ed6553c98b6" 
+                             alt="Interactive species distribution map showing habitat suitability across geographic regions" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        
+                        <!-- Map Overlay Elements -->
+                        <div class="absolute top-4 left-4 bg-white rounded-lg shadow-md p-3">
+                            <h4 class="text-sm font-semibold text-gray-900 mb-2">Habitat Suitability</h4>
+                            <div class="space-y-1">
+                                <div class="flex items-center">
+                                    <div class="w-4 h-3 bg-red-500 rounded-sm mr-2"></div>
+                                    <span class="text-xs text-gray-600">High (0.8-1.0)</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-4 h-3 bg-yellow-500 rounded-sm mr-2"></div>
+                                    <span class="text-xs text-gray-600">Medium (0.5-0.8)</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-4 h-3 bg-blue-500 rounded-sm mr-2"></div>
+                                    <span class="text-xs text-gray-600">Low (0.2-0.5)</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-4 h-3 bg-gray-300 rounded-sm mr-2"></div>
+                                    <span class="text-xs text-gray-600">Unsuitable (0-0.2)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Uncertainty Indicator -->
+                        <div class="absolute top-4 right-4 bg-white rounded-lg shadow-md p-3">
+                            <div class="flex items-center space-x-2">
+                                <svg class="h-5 w-5 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-gray-900">Uncertainty: Medium</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Points -->
+                        <div class="absolute top-1/3 left-1/2 w-3 h-3 bg-red-500 rounded-full border-2 border-white shadow-md cursor-pointer transform -translate-x-1/2 -translate-y-1/2"></div>
+                        <div class="absolute top-2/3 left-1/3 w-3 h-3 bg-yellow-500 rounded-full border-2 border-white shadow-md cursor-pointer transform -translate-x-1/2 -translate-y-1/2"></div>
+                        <div class="absolute top-1/2 right-1/3 w-3 h-3 bg-blue-500 rounded-full border-2 border-white shadow-md cursor-pointer transform -translate-x-1/2 -translate-y-1/2"></div>
+                    </div>
+                </div>
+
+                <!-- Comparative Analysis Section -->
+                <div class="mt-8">
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Scenario Comparison</h3>
+                            <button class="text-primary hover:text-primary-700 text-sm font-medium">Add Scenario</button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="h-32 bg-gradient-to-br from-green-100 to-green-200 rounded-lg mb-3 flex items-center justify-center">
+                                    <img src="https://images.unsplash.com/photo-1713387918487-a9432bda75bd" 
+                                         alt="SSP1-2.6 climate scenario visualization showing optimistic future conditions" 
+                                         class="w-24 h-24 rounded object-cover"
+                                         onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                </div>
+                                <h4 class="font-semibold text-gray-900">SSP1-2.6</h4>
+                                <p class="text-sm text-gray-600">Optimistic Scenario</p>
+                                <p class="text-lg font-bold text-green-600 mt-2">+15% Habitat</p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="h-32 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg mb-3 flex items-center justify-center">
+                                    <img src="https://images.unsplash.com/photo-1649703712058-b8a997b37cad" 
+                                         alt="SSP2-4.5 climate scenario showing moderate future climate conditions" 
+                                         class="w-24 h-24 rounded object-cover"
+                                         onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                </div>
+                                <h4 class="font-semibold text-gray-900">SSP2-4.5</h4>
+                                <p class="text-sm text-gray-600">Moderate Scenario</p>
+                                <p class="text-lg font-bold text-yellow-600 mt-2">-8% Habitat</p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="h-32 bg-gradient-to-br from-red-100 to-red-200 rounded-lg mb-3 flex items-center justify-center">
+                                    <img src="https://images.unsplash.com/photo-1649703712058-b8a997b37cad" 
+                                         alt="SSP5-8.5 climate scenario depicting high emission future conditions" 
+                                         class="w-24 h-24 rounded object-cover"
+                                         onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                </div>
+                                <h4 class="font-semibold text-gray-900">SSP5-8.5</h4>
+                                <p class="text-sm text-gray-600">High Emission</p>
+                                <p class="text-lg font-bold text-red-600 mt-2">-34% Habitat</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar - Statistics & Controls -->
+            <div class="space-y-6">
+                <!-- Model Performance Metrics -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Model Performance</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">AUC Score</span>
+                            <span class="text-lg font-bold text-green-600">0.89</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 89%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">TSS Score</span>
+                            <span class="text-lg font-bold text-blue-600">0.76</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 76%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Kappa</span>
+                            <span class="text-lg font-bold text-purple-600">0.68</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-500 h-2 rounded-full" style="width: 68%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Variable Importance -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Variable Importance</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-700">Temperature</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-16 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+                                </div>
+                                <span class="text-xs text-gray-600">85%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-700">Precipitation</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-16 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-secondary h-2 rounded-full" style="width: 72%"></div>
+                                </div>
+                                <span class="text-xs text-gray-600">72%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-700">Elevation</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-16 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-accent h-2 rounded-full" style="width: 45%"></div>
+                                </div>
+                                <span class="text-xs text-gray-600">45%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-700">Soil Type</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-16 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-warning h-2 rounded-full" style="width: 28%"></div>
+                                </div>
+                                <span class="text-xs text-gray-600">28%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layer Controls -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Map Layers</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="rounded border-gray-300 text-primary focus:ring-primary mr-2">
+                                <span class="text-sm text-gray-700">Habitat Suitability</span>
+                            </label>
+                            <div class="flex items-center space-x-1">
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="rounded border-gray-300 text-primary focus:ring-primary mr-2">
+                                <span class="text-sm text-gray-700">Uncertainty</span>
+                            </label>
+                            <div class="flex items-center space-x-1">
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary mr-2">
+                                <span class="text-sm text-gray-700">Occurrence Points</span>
+                            </label>
+                            <div class="flex items-center space-x-1">
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary mr-2">
+                                <span class="text-sm text-gray-700">Protected Areas</span>
+                            </label>
+                            <div class="flex items-center space-x-1">
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Options -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Export Options</h3>
+                    <div class="space-y-3">
+                        <button class="w-full text-left p-3 border border-gray-200 rounded-lg hover:border-primary transition-colors">
+                            <div class="flex items-center">
+                                <svg class="h-5 w-5 text-gray-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">High-Res Images</p>
+                                    <p class="text-xs text-gray-600">PNG, PDF, SVG formats</p>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button class="w-full text-left p-3 border border-gray-200 rounded-lg hover:border-primary transition-colors">
+                            <div class="flex items-center">
+                                <svg class="h-5 w-5 text-gray-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Data Files</p>
+                                    <p class="text-xs text-gray-600">CSV, NetCDF, GeoTIFF</p>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button class="w-full text-left p-3 border border-gray-200 rounded-lg hover:border-primary transition-colors">
+                            <div class="flex items-center">
+                                <svg class="h-5 w-5 text-gray-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">Full Report</p>
+                                    <p class="text-xs text-gray-600">Automated PDF with visualizations</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistical Analysis Charts -->
+        <div class="mt-8">
+            <div class="card">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold text-gray-900">Statistical Analysis</h3>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-1 text-sm bg-primary text-white rounded-md">Response Curves</button>
+                        <button class="px-3 py-1 text-sm text-gray-600 hover:text-primary rounded-md">Validation</button>
+                        <button class="px-3 py-1 text-sm text-gray-600 hover:text-primary rounded-md">Ensemble</button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Response Curve Chart -->
+                    <div>
+                        <h4 class="text-lg font-medium text-gray-900 mb-4">Temperature Response Curve</h4>
+                        <div class="h-64 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg flex items-center justify-center border">
+                            <svg class="w-full h-full p-4" viewBox="0 0 400 200">
+                                <!-- Chart axes -->
+                                <line x1="40" y1="160" x2="360" y2="160" stroke="#6B7280" stroke-width="2"/>
+                                <line x1="40" y1="160" x2="40" y2="40" stroke="#6B7280" stroke-width="2"/>
+                                
+                                <!-- Response curve -->
+                                <path d="M 40 140 Q 120 120 200 80 Q 280 60 360 100" stroke="#2563EB" stroke-width="3" fill="none"/>
+                                
+                                <!-- Data points -->
+                                <circle cx="80" cy="130" r="3" fill="#2563EB"/>
+                                <circle cx="160" cy="90" r="3" fill="#2563EB"/>
+                                <circle cx="240" cy="70" r="3" fill="#2563EB"/>
+                                <circle cx="320" cy="95" r="3" fill="#2563EB"/>
+                                
+                                <!-- Labels -->
+                                <text x="200" y="185" text-anchor="middle" class="text-xs fill-gray-600">Temperature (°C)</text>
+                                <text x="25" y="100" text-anchor="middle" class="text-xs fill-gray-600" transform="rotate(-90 25 100)">Probability</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Validation Chart -->
+                    <div>
+                        <h4 class="text-lg font-medium text-gray-900 mb-4">Model Validation</h4>
+                        <div class="h-64 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg flex items-center justify-center border">
+                            <svg class="w-full h-full p-4" viewBox="0 0 400 200">
+                                <!-- Chart axes -->
+                                <line x1="40" y1="160" x2="360" y2="160" stroke="#6B7280" stroke-width="2"/>
+                                <line x1="40" y1="160" x2="40" y2="40" stroke="#6B7280" stroke-width="2"/>
+                                
+                                <!-- ROC curve -->
+                                <path d="M 40 160 Q 80 140 120 100 Q 200 60 360 40" stroke="#059669" stroke-width="3" fill="none"/>
+                                
+                                <!-- Reference line -->
+                                <line x1="40" y1="160" x2="360" y2="40" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,5"/>
+                                
+                                <!-- Labels -->
+                                <text x="200" y="185" text-anchor="middle" class="text-xs fill-gray-600">False Positive Rate</text>
+                                <text x="25" y="100" text-anchor="middle" class="text-xs fill-gray-600" transform="rotate(-90 25 100)">True Positive Rate</text>
+                                <text x="300" y="60" class="text-xs fill-green-600">AUC = 0.89</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collaboration & Annotations -->
+        <div class="mt-8">
+            <div class="card">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold text-gray-900">Team Annotations</h3>
+                    <button class="btn-primary">
+                        <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                        </svg>
+                        Add Comment
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                            <span class="text-white text-sm font-medium">SC</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-1">
+                                <span class="font-medium text-gray-900">Dr. Sarah Chen</span>
+                                <span class="text-sm text-gray-500">2 hours ago</span>
+                            </div>
+                            <p class="text-sm text-gray-700">The northern regions show higher uncertainty - we should validate with additional field data from our 2024 surveys.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3 p-4 bg-green-50 rounded-lg">
+                        <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white text-sm font-medium">MJ</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-1">
+                                <span class="font-medium text-gray-900">Dr. Michael Johnson</span>
+                                <span class="text-sm text-gray-500">5 hours ago</span>
+                            </div>
+                            <p class="text-sm text-gray-700">Excellent AUC score! The temperature response curve aligns well with our ecological understanding of this species.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                            <path d="M12 18h8v2h-8z" fill="white"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-bold">EcoModel Platform</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Democratizing species distribution modeling for conservation science worldwide.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Platform</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="modeling_dashboard.html" class="hover:text-white transition-colors">Modeling Dashboard</a></li>
+                        <li><a href="results_visualization_center.html" class="hover:text-white transition-colors">Results Center</a></li>
+                        <li><a href="methodology_library.html" class="hover:text-white transition-colors">Methodology Library</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">API Reference</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Tutorials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Community Forum</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>© 2025 EcoModel Platform. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

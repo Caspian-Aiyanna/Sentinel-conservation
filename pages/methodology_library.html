@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methodology Library - EcoModel Platform</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fecomodelp7026back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                            <path d="M12 18h8v2h-8z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-primary">EcoModel Platform</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Dashboard</a>
+                        <a href="modeling_dashboard.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Modeling</a>
+                        <a href="results_visualization_center.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Results</a>
+                        <a href="methodology_library.html" class="bg-primary-50 text-primary px-3 py-2 rounded-md text-sm font-medium">Library</a>
+                        <a href="climate_scenarios_explorer.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Climate</a>
+                        <a href="species_database_manager.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Species DB</a>
+                    </div>
+                </div>
+
+                <!-- User Profile -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-12"/>
+                        </svg>
+                    </button>
+                    <div class="h-8 w-8 bg-primary rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-medium">DR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary-50 via-white to-secondary-50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Methodology 
+                    <span class="text-gradient">Knowledge Hub</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Comprehensive resource center for modeling approaches, validation techniques, and best practices with peer-reviewed documentation and expert-authored guides.
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto relative">
+                    <div class="relative">
+                        <input type="text" 
+                               placeholder="Search methodologies, tutorials, case studies..." 
+                               class="input-field pl-12 pr-16 py-4 text-lg">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute inset-y-0 right-0 pr-4 flex items-center">
+                            <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Quick Access Categories -->
+        <section class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card hover:border-primary cursor-pointer transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-primary-100 rounded-lg mr-4">
+                            <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Documentation</h3>
+                            <p class="text-sm text-gray-600">47 articles</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">Peer-reviewed methodology documentation with mathematical descriptions</p>
+                </div>
+
+                <div class="card hover:border-secondary cursor-pointer transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-secondary-100 rounded-lg mr-4">
+                            <svg class="h-6 w-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Tutorials</h3>
+                            <p class="text-sm text-gray-600">23 modules</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">Interactive learning modules from basic concepts to advanced techniques</p>
+                </div>
+
+                <div class="card hover:border-accent cursor-pointer transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-accent-100 rounded-lg mr-4">
+                            <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Case Studies</h3>
+                            <p class="text-sm text-gray-600">31 studies</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">Real-world conservation applications with detailed methodology analysis</p>
+                </div>
+
+                <div class="card hover:border-warning cursor-pointer transition-all duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-yellow-100 rounded-lg mr-4">
+                            <svg class="h-6 w-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Best Practices</h3>
+                            <p class="text-sm text-gray-600">18 guides</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">Expert-authored guides for study design and result interpretation</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Left Sidebar - Filters & Navigation -->
+            <div class="lg:col-span-1">
+                <div class="card sticky top-24">
+                    <h3 class="font-semibold text-gray-900 mb-4">Browse by Category</h3>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <span class="text-sm text-gray-700">Modeling Algorithms</span>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">12</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <span class="text-sm text-gray-700">Statistical Methods</span>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">8</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <span class="text-sm text-gray-700">Validation Techniques</span>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">15</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <span class="text-sm text-gray-700">Data Preparation</span>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">9</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <span class="text-sm text-gray-700">Climate Variables</span>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">11</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded cursor-pointer">
+                            <span class="text-sm text-gray-700">Uncertainty Analysis</span>
+                            <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">6</span>
+                        </div>
+                    </div>
+
+                    <hr class="my-6">
+
+                    <h3 class="font-semibold text-gray-900 mb-4">Learning Paths</h3>
+                    <div class="space-y-2">
+                        <div class="p-3 bg-primary-50 rounded-lg cursor-pointer hover:bg-primary-100 transition-colors">
+                            <h4 class="text-sm font-medium text-primary">Beginner Track</h4>
+                            <p class="text-xs text-gray-600 mt-1">Start with fundamentals</p>
+                            <div class="mt-2">
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-primary h-1.5 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-secondary-50 rounded-lg cursor-pointer hover:bg-secondary-100 transition-colors">
+                            <h4 class="text-sm font-medium text-secondary">Advanced Methods</h4>
+                            <p class="text-xs text-gray-600 mt-1">Complex modeling techniques</p>
+                            <div class="mt-2">
+                                <div class="w-full bg-gray-200 rounded-full h-1.5">
+                                    <div class="bg-secondary h-1.5 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="lg:col-span-3">
+                <!-- Featured Content -->
+                <section class="mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Featured Resources</h2>
+                        <button class="text-primary hover:text-primary-700 text-sm font-medium">View All</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="card-elevated">
+                            <div class="flex items-start mb-4">
+                                <img src="https://images.unsplash.com/photo-1487864484877-510ed36e1de2" 
+                                     alt="Statistical modeling visualization showing data analysis charts and graphs" 
+                                     class="w-16 h-16 rounded-lg object-cover mr-4"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary mr-2">
+                                            Documentation
+                                        </span>
+                                        <span class="text-xs text-gray-500">Updated Oct 20, 2024</span>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">MaxEnt Algorithm Implementation</h3>
+                                    <p class="text-sm text-gray-600 mb-3">Comprehensive guide to Maximum Entropy modeling with mathematical foundations and practical implementation strategies.</p>
+                                    <div class="flex items-center text-xs text-gray-500">
+                                        <span class="mr-4">📖 15 min read</span>
+                                        <span class="mr-4">⭐ 4.9/5</span>
+                                        <span>👥 2,847 views</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-elevated">
+                            <div class="flex items-start mb-4">
+                                <img src="https://images.unsplash.com/photo-1716024261787-60e96b1d5eae" 
+                                     alt="Forest ecosystem research showing field data collection and species monitoring" 
+                                     class="w-16 h-16 rounded-lg object-cover mr-4"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-100 text-accent mr-2">
+                                            Case Study
+                                        </span>
+                                        <span class="text-xs text-gray-500">Published Oct 18, 2024</span>
+                                    </div>
+                                    <h3 class="font-semibold text-gray-900 mb-2">Alpine Species Conservation Success</h3>
+                                    <p class="text-sm text-gray-600 mb-3">How predictive modeling guided successful conservation strategies for endangered alpine flora in the European Alps.</p>
+                                    <div class="flex items-center text-xs text-gray-500">
+                                        <span class="mr-4">📖 22 min read</span>
+                                        <span class="mr-4">⭐ 4.8/5</span>
+                                        <span>👥 1,923 views</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Updates -->
+                <section class="mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Recent Updates</h2>
+                        <div class="flex space-x-2">
+                            <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                                </svg>
+                            </button>
+                            <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="card hover:border-primary transition-all duration-300 cursor-pointer">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-gradient-to-br from-primary-100 to-secondary-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h3 class="font-semibold text-gray-900">Cross-Validation Best Practices Updated</h3>
+                                        <span class="text-xs text-gray-500">2 hours ago</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">Enhanced guidelines for spatial and temporal cross-validation in species distribution modeling with new statistical frameworks.</p>
+                                    <div class="flex items-center space-x-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-100 text-secondary">
+                                            Best Practices
+                                        </span>
+                                        <span class="text-xs text-gray-500">Dr. Maria Santos</span>
+                                        <span class="text-xs text-gray-500">📖 12 min read</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card hover:border-secondary transition-all duration-300 cursor-pointer">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-gradient-to-br from-secondary-100 to-primary-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="h-6 w-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h3 class="font-semibold text-gray-900">Interactive Tutorial: Ensemble Modeling</h3>
+                                        <span class="text-xs text-gray-500">1 day ago</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">New hands-on tutorial covering ensemble modeling techniques with real datasets and step-by-step implementation guide.</p>
+                                    <div class="flex items-center space-x-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary">
+                                            Tutorial
+                                        </span>
+                                        <span class="text-xs text-gray-500">Prof. James Chen</span>
+                                        <span class="text-xs text-gray-500">🎯 Interactive</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card hover:border-accent transition-all duration-300 cursor-pointer">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-gradient-to-br from-accent-100 to-warning rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h3 class="font-semibold text-gray-900">Marine Species Modeling Case Study</h3>
+                                        <span class="text-xs text-gray-500">3 days ago</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">Comprehensive analysis of coral reef species distribution modeling in the Great Barrier Reef with climate change projections.</p>
+                                    <div class="flex items-center space-x-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-100 text-accent">
+                                            Case Study
+                                        </span>
+                                        <span class="text-xs text-gray-500">Dr. Sarah Mitchell</span>
+                                        <span class="text-xs text-gray-500">📊 Data included</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Popular Resources -->
+                <section>
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Most Popular This Month</h2>
+                        <button class="text-primary hover:text-primary-700 text-sm font-medium">View All Popular</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="card hover:border-primary transition-all duration-300 cursor-pointer">
+                            <div class="flex items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1723366319766-21a5f7352c5c" 
+                                     alt="R programming code for species distribution modeling algorithms" 
+                                     class="w-14 h-14 rounded-lg object-cover mr-4"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-1">R Script Optimization Guide</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Performance tuning for large-scale modeling</p>
+                                    <div class="flex items-center text-xs text-gray-500">
+                                        <span class="mr-3">👥 4,521 views</span>
+                                        <span class="mr-3">⭐ 4.9/5</span>
+                                        <span>🔥 Trending</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card hover:border-secondary transition-all duration-300 cursor-pointer">
+                            <div class="flex items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1585123607296-3e3357c5a7ae" 
+                                     alt="Climate data visualization showing temperature and precipitation patterns" 
+                                     class="w-14 h-14 rounded-lg object-cover mr-4"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-1">Climate Variable Selection</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Choosing optimal predictors for your model</p>
+                                    <div class="flex items-center text-xs text-gray-500">
+                                        <span class="mr-3">👥 3,892 views</span>
+                                        <span class="mr-3">⭐ 4.7/5</span>
+                                        <span>📈 Rising</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card hover:border-warning transition-all duration-300 cursor-pointer">
+                            <div class="flex items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1680146244152-37f933960111" 
+                                     alt="Scientific validation process showing statistical analysis and model testing" 
+                                     class="w-14 h-14 rounded-lg object-cover mr-4"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-1">Model Validation Framework</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Comprehensive validation strategies</p>
+                                    <div class="flex items-center text-xs text-gray-500">
+                                        <span class="mr-3">👥 3,247 views</span>
+                                        <span class="mr-3">⭐ 4.8/5</span>
+                                        <span>✨ Essential</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card hover:border-accent transition-all duration-300 cursor-pointer">
+                            <div class="flex items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1717700299588-ee73dc7de1fa" 
+                                     alt="Forest biodiversity research showing species habitat mapping and conservation planning" 
+                                     class="w-14 h-14 rounded-lg object-cover mr-4"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-1">Biodiversity Hotspot Analysis</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Multi-species conservation planning</p>
+                                    <div class="flex items-center text-xs text-gray-500">
+                                        <span class="mr-3">👥 2,956 views</span>
+                                        <span class="mr-3">⭐ 4.6/5</span>
+                                        <span>🌟 Featured</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                            <path d="M12 18h8v2h-8z" fill="white"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-bold">EcoModel Platform</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Democratizing species distribution modeling for conservation science worldwide.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Platform</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="modeling_dashboard.html" class="hover:text-white transition-colors">Modeling Dashboard</a></li>
+                        <li><a href="results_visualization_center.html" class="hover:text-white transition-colors">Results Center</a></li>
+                        <li><a href="methodology_library.html" class="hover:text-white transition-colors">Methodology Library</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">API Reference</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Tutorials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Community Forum</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>© 2025 EcoModel Platform. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

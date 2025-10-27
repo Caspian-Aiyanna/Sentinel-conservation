@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Script Results Dashboard - EcoModel Platform</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fecomodelp7026back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                            <path d="M12 18h8v2h-8z" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-primary">EcoModel Platform</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Dashboard</a>
+                        <a href="modeling_dashboard.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Modeling</a>
+                        <a href="results_visualization_center.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Results</a>
+                        <a href="#" class="bg-primary-50 text-primary px-3 py-2 rounded-md text-sm font-medium">R Analysis</a>
+                        <a href="methodology_library.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Library</a>
+                        <a href="climate_scenarios_explorer.html" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Climate</a>
+                    </div>
+                </div>
+
+                <!-- User Profile -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-12"/>
+                        </svg>
+                    </button>
+                    <div class="h-8 w-8 bg-primary rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-medium">DR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-primary-50 to-secondary-50 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Habitat Suitability Analysis Dashboard</h1>
+                    <p class="text-lg text-gray-600 mt-2">SSDM vs H2O AutoML Comparative Results Analysis</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-white px-4 py-2 rounded-lg border border-gray-200">
+                        <span class="text-sm font-medium text-gray-600">Last Updated:</span>
+                        <span class="text-sm font-bold text-gray-900 ml-1">Oct 25, 2025</span>
+                    </div>
+                    <button class="btn-primary flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4-4m0 0l-4 4m4-4v12"/>
+                        </svg>
+                        Export Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Control Panel -->
+        <div class="card mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-gray-900">Analysis Controls</h2>
+                <div class="flex items-center space-x-4">
+                    <button id="refreshData" class="btn-outline text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        Refresh Data
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Analysis Type</label>
+                    <select id="analysisType" class="input-field">
+                        <option value="between-methods">Between Methods Comparison</option>
+                        <option value="temporal">Temporal Analysis</option>
+                        <option value="overview">Complete Overview</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Dataset</label>
+                    <select id="datasetSelect" class="input-field">
+                        <option value="all">All Datasets</option>
+                        <option value="E1A">E1A - Elephant Dataset 1A</option>
+                        <option value="E1B">E1B - Elephant Dataset 1B</option>
+                        <option value="E2A">E2A - Elephant Dataset 2A</option>
+                        <option value="E2B">E2B - Elephant Dataset 2B</option>
+                        <option value="E3A">E3A - Elephant Dataset 3A</option>
+                        <option value="E3B">E3B - Elephant Dataset 3B</option>
+                        <option value="E4A">E4A - Elephant Dataset 4A</option>
+                        <option value="E4B">E4B - Elephant Dataset 4B</option>
+                        <option value="E5A">E5A - Elephant Dataset 5A</option>
+                        <option value="E5B">E5B - Elephant Dataset 5B</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Method</label>
+                    <select id="methodSelect" class="input-field">
+                        <option value="both">SSDM & H2O</option>
+                        <option value="SSDM">SSDM Only</option>
+                        <option value="H2O">H2O Only</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Threshold</label>
+                    <select id="thresholdSelect" class="input-field">
+                        <option value="all">All Thresholds</option>
+                        <option value="0.25">0.25</option>
+                        <option value="0.5">0.50</option>
+                        <option value="0.75">0.75</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Metrics Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="card text-center">
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-primary mb-2">6</div>
+                    <div class="text-sm font-medium text-gray-600">Datasets Analyzed</div>
+                    <div class="text-xs text-gray-500 mt-1">E1-E6 (A&B pairs)</div>
+                </div>
+            </div>
+            <div class="card text-center">
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-secondary mb-2">0.847</div>
+                    <div class="text-sm font-medium text-gray-600">Avg. Pearson Correlation</div>
+                    <div class="text-xs text-gray-500 mt-1">SSDM vs H2O</div>
+                </div>
+            </div>
+            <div class="card text-center">
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-accent mb-2">0.623</div>
+                    <div class="text-sm font-medium text-gray-600">Avg. Jaccard Index</div>
+                    <div class="text-xs text-gray-500 mt-1">Hotspot Overlap Q75</div>
+                </div>
+            </div>
+            <div class="card text-center">
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-warning mb-2">3</div>
+                    <div class="text-sm font-medium text-gray-600">Temporal Comparisons</div>
+                    <div class="text-xs text-gray-500 mt-1">E3, E4, E5 (A-B)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Method Comparison -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Between-Method Performance Metrics -->
+                <section class="card">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Method Performance Comparison</h2>
+                        <div class="flex items-center space-x-2">
+                            <button class="p-2 text-gray-400 hover:text-gray-600 transition-colors" title="Switch Chart Type">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive Chart Container -->
+                    <div class="mb-6">
+                        <div id="performanceChart" class="h-64 w-full"></div>
+                    </div>
+                    
+                    <!-- Metrics Table -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dataset</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pearson r</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Spearman ρ</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">RMSE</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jaccard Q75</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200" id="metricsTableBody">
+                                <tr>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">E1A</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.892</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.874</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.156</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.678</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">E2B</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.834</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.821</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.198</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.601</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">E3A</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.789</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.812</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.234</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">0.567</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Temporal Analysis Results -->
+                <section class="card">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Temporal Change Analysis (Δ A - B)</h2>
+                        <div class="flex items-center space-x-2">
+                            <select class="text-sm border border-gray-300 rounded-md px-2 py-1" id="temporalDataset">
+                                <option value="E3">E3 - Elephant Dataset 3</option>
+                                <option value="E4">E4 - Elephant Dataset 4</option>
+                                <option value="E5">E5 - Elephant Dataset 5</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Temporal Visualization -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h3 class="text-sm font-semibold text-gray-900 mb-3">Jaccard Similarity Across Thresholds</h3>
+                            <div id="jaccardChart" class="h-48"></div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h3 class="text-sm font-semibold text-gray-900 mb-3">Area Change by Threshold</h3>
+                            <div id="areaChangeChart" class="h-48"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- GSL Classification Summary -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-sm font-semibold text-gray-900 mb-3">Gain/Stable/Loss Classification</h3>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="text-center p-3 bg-red-50 rounded-lg">
+                                <div class="text-lg font-bold text-red-600">23.4%</div>
+                                <div class="text-xs text-red-700">Habitat Loss</div>
+                            </div>
+                            <div class="text-center p-3 bg-gray-50 rounded-lg">
+                                <div class="text-lg font-bold text-gray-600">51.2%</div>
+                                <div class="text-xs text-gray-700">Stable Areas</div>
+                            </div>
+                            <div class="text-center p-3 bg-blue-50 rounded-lg">
+                                <div class="text-lg font-bold text-blue-600">25.4%</div>
+                                <div class="text-xs text-blue-700">Habitat Gain</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Statistical Validation -->
+                <section class="card">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Statistical Validation Results</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-900 mb-3">Model Agreement Assessment</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Correlation Strength</span>
+                                    <span class="text-sm font-medium text-green-600">Strong (r > 0.8)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Spatial Agreement</span>
+                                    <span class="text-sm font-medium text-yellow-600">Moderate (J = 0.62)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Prediction Variance</span>
+                                    <span class="text-sm font-medium text-blue-600">Low (RMSE < 0.2)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-900 mb-3">Uncertainty Analysis</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Confidence Intervals</span>
+                                    <span class="text-sm font-medium text-gray-900">95% CI Available</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Cross-Validation</span>
+                                    <span class="text-sm font-medium text-green-600">Passed (k=5)</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Bootstrap Samples</span>
+                                    <span class="text-sm font-medium text-gray-900">n=1000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column - Interactive Maps & Data Explorer -->
+            <div class="space-y-8">
+                <!-- Quick Data Explorer -->
+                <section class="card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-gray-900">Data Explorer</h2>
+                        <button class="text-primary hover:text-primary-700 text-sm font-medium">View Raw Data</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="p-3 bg-primary-50 rounded-lg cursor-pointer hover:bg-primary-100 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-gray-900">Between Methods CSV</h3>
+                                    <p class="text-xs text-gray-600">Pearson, Spearman, RMSE, Jaccard metrics</p>
+                                </div>
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="p-3 bg-secondary-50 rounded-lg cursor-pointer hover:bg-secondary-100 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-gray-900">Temporal Jaccard CSV</h3>
+                                    <p class="text-xs text-gray-600">Threshold-based similarity metrics</p>
+                                </div>
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="p-3 bg-accent-50 rounded-lg cursor-pointer hover:bg-accent-100 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-gray-900">Area Change CSV</h3>
+                                    <p class="text-xs text-gray-600">Loss, stable, gain area calculations</p>
+                                </div>
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Raster Map Viewer -->
+                <section class="card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-gray-900">Raster Visualization</h2>
+                        <div class="flex items-center space-x-2">
+                            <button class="p-1 text-gray-400 hover:text-gray-600" title="Toggle Layers">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-100 rounded-lg h-64 flex items-center justify-center mb-4">
+                        <div class="text-center">
+                            <svg class="w-12 h-12 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 4m0 13V4m-6 3l6-3"/>
+                            </svg>
+                            <p class="text-sm text-gray-500">Interactive Raster Map</p>
+                            <p class="text-xs text-gray-400">Difference maps, GSL classifications</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Map Controls -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Current Layer:</span>
+                            <select class="text-xs border border-gray-300 rounded px-2 py-1">
+                                <option>Difference (H2O - SSDM)</option>
+                                <option>SSDM Suitability</option>
+                                <option>H2O Suitability</option>
+                                <option>GSL Classification</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Opacity:</span>
+                            <input type="range" min="0" max="100" value="80" class="w-20">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analysis Summary -->
+                <section class="card">
+                    <h2 class="text-lg font-bold text-gray-900 mb-4">Key Findings</h2>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-green-50 border-l-4 border-green-400 rounded">
+                            <p class="text-sm font-medium text-green-800">Strong Model Agreement</p>
+                            <p class="text-xs text-green-700">SSDM and H2O show high correlation (r > 0.8) across most datasets</p>
+                        </div>
+                        
+                        <div class="p-3 bg-yellow-50 border-l-4 border-yellow-400 rounded">
+                            <p class="text-sm font-medium text-yellow-800">Temporal Variability</p>
+                            <p class="text-xs text-yellow-700">E3-E5 show significant habitat change patterns (25% gain/loss)</p>
+                        </div>
+                        
+                        <div class="p-3 bg-blue-50 border-l-4 border-blue-400 rounded">
+                            <p class="text-sm font-medium text-blue-800">Method Reliability</p>
+                            <p class="text-xs text-blue-700">Both approaches demonstrate consistent hotspot identification</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <button class="w-full btn-outline text-sm">
+                            Generate Full Report
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Export Options -->
+                <section class="card">
+                    <h2 class="text-lg font-bold text-gray-900 mb-4">Export Results</h2>
+                    <div class="space-y-2">
+                        <button class="w-full text-left p-2 hover:bg-gray-50 rounded-lg flex items-center justify-between">
+                            <span class="text-sm text-gray-900">Publication Report (PDF)</span>
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </button>
+                        <button class="w-full text-left p-2 hover:bg-gray-50 rounded-lg flex items-center justify-between">
+                            <span class="text-sm text-gray-900">Statistical Summary (CSV)</span>
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </button>
+                        <button class="w-full text-left p-2 hover:bg-gray-50 rounded-lg flex items-center justify-between">
+                            <span class="text-sm text-gray-900">Raster Layers (GeoTIFF)</span>
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                            <path d="M12 18h8v2h-8z" fill="white"/>
+                        </svg>
+                        <span class="ml-2 text-xl font-bold">EcoModel Platform</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Advanced analytical dashboard for habitat suitability research</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Analysis Tools</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">R Script Integration</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Statistical Validation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Temporal Analysis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Data Sources</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">SSDM Results</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">H2O AutoML</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Raster Layers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Export Formats</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">CSV/Excel</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">PDF Reports</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">GeoTIFF</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>© 2025 EcoModel Platform. All Rights Reserved. | R Script Analysis Dashboard</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dashboard Functionality
+        class RSanalyticsPanel {
+            constructor() {
+                this.currentAnalysisType = 'between-methods';
+                this.currentDataset = 'all';
+                this.currentMethod = 'both';
+                this.currentThreshold = 'all';
+                this.initialize();
+            }
+
+            initialize() {
+                this.setupEventListeners();
+                this.loadSampleData();
+                this.renderCharts();
+            }
+
+            setupEventListeners() {
+                // Control panel event listeners
+                document.getElementById('analysisType').addEventListener('change', (e) => {
+                    this.currentAnalysisType = e.target.value;
+                    this.updateDashboard();
+                });
+
+                document.getElementById('datasetSelect').addEventListener('change', (e) => {
+                    this.currentDataset = e.target.value;
+                    this.updateDashboard();
+                });
+
+                document.getElementById('methodSelect').addEventListener('change', (e) => {
+                    this.currentMethod = e.target.value;
+                    this.updateDashboard();
+                });
+
+                document.getElementById('thresholdSelect').addEventListener('change', (e) => {
+                    this.currentThreshold = e.target.value;
+                    this.updateDashboard();
+                });
+
+                document.getElementById('temporalDataset').addEventListener('change', (e) => {
+                    this.updateTemporalAnalysis(e.target.value);
+                });
+
+                document.getElementById('refreshData').addEventListener('click', () => {
+                    this.refreshAnalysisData();
+                });
+            }
+
+            loadSampleData() {
+                // Sample data based on R script outputs
+                this.betweenMethodsData = [
+                    {dataset: 'E1A', pearson: 0.892, spearman: 0.874, rmse: 0.156, jaccard: 0.678},
+                    {dataset: 'E2B', pearson: 0.834, spearman: 0.821, rmse: 0.198, jaccard: 0.601},
+                    {dataset: 'E3A', pearson: 0.789, spearman: 0.812, rmse: 0.234, jaccard: 0.567},
+                    {dataset: 'E3B', pearson: 0.856, spearman: 0.843, rmse: 0.167, jaccard: 0.634},
+                    {dataset: 'E4A', pearson: 0.798, spearman: 0.776, rmse: 0.245, jaccard: 0.589},
+                    {dataset: 'E4B', pearson: 0.881, spearman: 0.867, rmse: 0.143, jaccard: 0.672},
+                    {dataset: 'E5A', pearson: 0.823, spearman: 0.801, rmse: 0.189, jaccard: 0.612},
+                    {dataset: 'E5B', pearson: 0.799, spearman: 0.824, rmse: 0.221, jaccard: 0.595}
+                ];
+
+                this.temporalData = {
+                    E3: {
+                        jaccard: {0.25: 0.78, 0.5: 0.65, 0.75: 0.52},
+                        areaChange: {0.25: 12.3, 0.5: 8.7, 0.75: 5.2}
+                    },
+                    E4: {
+                        jaccard: {0.25: 0.82, 0.5: 0.69, 0.75: 0.57},
+                        areaChange: {0.25: -7.8, 0.5: -4.2, 0.75: -1.9}
+                    },
+                    E5: {
+                        jaccard: {0.25: 0.75, 0.5: 0.61, 0.75: 0.48},
+                        areaChange: {0.25: 15.6, 0.5: 11.3, 0.75: 7.8}
+                    }
+                };
+            }
+
+            renderCharts() {
+                this.renderPerformanceChart();
+                this.renderJaccardChart();
+                this.renderAreaChangeChart();
+            }
+
+            renderPerformanceChart() {
+                const ctx = document.getElementById('performanceChart');
+                if (!ctx) return;
+
+                const data = {
+                    labels: this.betweenMethodsData.map(d => d.dataset),
+                    datasets: [
+                        {
+                            label: 'Pearson Correlation',
+                            data: this.betweenMethodsData.map(d => d.pearson),
+                            borderColor: 'rgb(75, 192, 192)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            tension: 0.1
+                        },
+                        {
+                            label: 'Jaccard Index',
+                            data: this.betweenMethodsData.map(d => d.jaccard),
+                            borderColor: 'rgb(255, 99, 132)',
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                            tension: 0.1
+                        }
+                    ]
+                };
+
+                if (this.performanceChart) {
+                    this.performanceChart.destroy();
+                }
+
+                this.performanceChart = new Chart(ctx, {
+                    type: 'line',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                min: 0.4,
+                                max: 1.0
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+
+            renderJaccardChart() {
+                const dataset = document.getElementById('temporalDataset').value;
+                const data = this.temporalData[dataset];
+                
+                if (!data) return;
+
+                const plotData = [{
+                    x: [0.25, 0.5, 0.75],
+                    y: [data.jaccard[0.25], data.jaccard[0.5], data.jaccard[0.75]],
+                    type: 'scatter',
+                    mode: 'lines+markers',
+                    name: 'SSDM',
+                    line: {color: 'rgb(75, 192, 192)'}
+                }, {
+                    x: [0.25, 0.5, 0.75],
+                    y: [data.jaccard[0.25] * 0.95, data.jaccard[0.5] * 0.92, data.jaccard[0.75] * 0.89],
+                    type: 'scatter',
+                    mode: 'lines+markers',
+                    name: 'H2O',
+                    line: {color: 'rgb(255, 99, 132)'}
+                }];
+
+                const layout = {
+                    title: '',
+                    xaxis: {title: 'Threshold'},
+                    yaxis: {title: 'Jaccard Index'},
+                    height: 200,
+                    margin: {l: 40, r: 20, t: 20, b: 40}
+                };
+
+                Plotly.newPlot('jaccardChart', plotData, layout, {responsive: true});
+            }
+
+            renderAreaChangeChart() {
+                const dataset = document.getElementById('temporalDataset').value;
+                const data = this.temporalData[dataset];
+                
+                if (!data) return;
+
+                const plotData = [{
+                    x: ['0.25', '0.50', '0.75'],
+                    y: [data.areaChange[0.25], data.areaChange[0.5], data.areaChange[0.75]],
+                    type: 'bar',
+                    name: 'SSDM',
+                    marker: {color: 'rgba(75, 192, 192, 0.7)'}
+                }, {
+                    x: ['0.25', '0.50', '0.75'],
+                    y: [data.areaChange[0.25] * 1.1, data.areaChange[0.5] * 1.15, data.areaChange[0.75] * 1.2],
+                    type: 'bar',
+                    name: 'H2O',
+                    marker: {color: 'rgba(255, 99, 132, 0.7)'}
+                }];
+
+                const layout = {
+                    title: '',
+                    xaxis: {title: 'Threshold'},
+                    yaxis: {title: '% Change'},
+                    height: 200,
+                    margin: {l: 40, r: 20, t: 20, b: 40},
+                    barmode: 'group'
+                };
+
+                Plotly.newPlot('areaChangeChart', plotData, layout, {responsive: true});
+            }
+
+            updateDashboard() {
+                console.log('Updating dashboard with:', {
+                    analysis: this.currentAnalysisType,
+                    dataset: this.currentDataset,
+                    method: this.currentMethod,
+                    threshold: this.currentThreshold
+                });
+                
+                // Update metrics table based on filters
+                this.updateMetricsTable();
+                this.renderCharts();
+            }
+
+            updateMetricsTable() {
+                const tbody = document.getElementById('metricsTableBody');
+                if (!tbody) return;
+
+                let filteredData = this.betweenMethodsData;
+                
+                if (this.currentDataset !== 'all') {
+                    filteredData = filteredData.filter(d => d.dataset === this.currentDataset);
+                }
+
+                tbody.innerHTML = '';
+                filteredData.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${row.dataset}</td>
+                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">${row.pearson.toFixed(3)}</td>
+                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">${row.spearman.toFixed(3)}</td>
+                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">${row.rmse.toFixed(3)}</td>
+                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900">${row.jaccard.toFixed(3)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            updateTemporalAnalysis(dataset) {
+                this.renderJaccardChart();
+                this.renderAreaChangeChart();
+            }
+
+            refreshAnalysisData() {
+                console.log('Refreshing R script analysis data...');
+                // Simulate loading new data from R script outputs
+                setTimeout(() => {
+                    this.loadSampleData();
+                    this.updateDashboard();
+                    
+                    // Show success message
+                    const button = document.getElementById('refreshData');
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Updated';
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                    }, 2000);
+                }, 1000);
+            }
+        }
+
+        // Initialize dashboard when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            const dashboard = new RSanalyticsPanel();
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
